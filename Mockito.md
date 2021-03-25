@@ -36,6 +36,18 @@ Argument matchers:
 verify(model, times(1)).addAttribute(ArgumentMatchers.eq("recipes"), ArgumentMatchers.anyIterable());
 ```
 
+Argument captor:
+```java
+...
+ArgumentCaptor<Iterable<Recipe>> recipesCaptor = ArgumentCaptor.forClass(Iterable.class);
+...
+@Test
+public void test() {
+...
+verify(model, times(1)).addAttribute(ArgumentMatchers.eq("recipes"), recipesCaptor.capture());
+assertEquals(2, recipesCaptor.getValue().spliterator().estimateSize());
+}
+```
 
 
 @AfterEach
