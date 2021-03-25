@@ -20,6 +20,9 @@ public void setUp() {
   Set<Recipe> test = new HashSet<>();
   test.add(new Recipe());
   when(repo.findAll()).thenReturn(test);  
+
+  // check whether .findAll() on repo has been called once and only once.
+  verify(repo, times(1)).findAll();
 }
 
 @Test
