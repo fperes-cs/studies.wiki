@@ -43,9 +43,9 @@ ArgumentCaptor<Iterable<Recipe>> recipesCaptor = ArgumentCaptor.forClass(Iterabl
 ...
 @Test
 public void test() {
-...
-verify(model, times(1)).addAttribute(ArgumentMatchers.eq("recipes"), recipesCaptor.capture());
-assertEquals(2, recipesCaptor.getValue().spliterator().estimateSize());
+  ...
+  verify(model, times(1)).addAttribute(ArgumentMatchers.eq("recipes"), recipesCaptor.capture());
+  assertEquals(2, recipesCaptor.getValue().spliterator().estimateSize());
 }
 ```
 
