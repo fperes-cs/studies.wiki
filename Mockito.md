@@ -31,5 +31,11 @@ void test() {
   assertEquals(1, recipes.spliterator().estimateSize());
 }
 ```
+Argument matchers:
+```java
+verify(model, times(1)).addAttribute(ArgumentMatchers.eq("recipes"), ArgumentMatchers.anyIterable());
+```
+
+
 
 @AfterEach
