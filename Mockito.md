@@ -4,3 +4,29 @@ Mockito
 @Mock
 List<Int> myList = new ArrayList<>();
 ```
+
+Instead of:
+
+```java
+List<Int> myList = Mockito.mock(ArrayList.class);
+```
+
+```java 
+@BeforeEach
+public void setUp() {
+  MockitoAnnotations.openMocks(this);
+  
+  // Mocking the repository as a set of recipe with one recipe
+  Set<Recipe> test = new HashSet<>();
+  test.add(new Recipe());
+  when(repo.findAll()).thenReturn(test);  
+}
+
+@Test
+void test() {
+  Iterable<Recipe> recipes = repo.findAll();
+  assertEquals(1, recipes.spliterator().estimateSize());
+}
+```
+
+@AfterEach
