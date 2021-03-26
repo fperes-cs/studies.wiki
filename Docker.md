@@ -8,3 +8,8 @@ Use host network directly:
 ```
 --network host
 ```
+
+Storage:
+```
+-v host_dir:container_dir
+```
