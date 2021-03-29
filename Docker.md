@@ -51,7 +51,7 @@ A `latest` image can be updated to even newer image, the older `latest` will not
 docker rmi $(docker images -q)
 ```
 ### Volumes
-- remove all dangling volumes (or a volume not attached to any container)
+- remove all dangling volumes (i.e. a volume not attached to any container)
 ```
 docker volume rm $(docker volume ls -f dangling=true -q)
 ```
