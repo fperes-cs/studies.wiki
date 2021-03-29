@@ -33,6 +33,10 @@ use -f option to keep the log open and up to date when the container is running.
 ```
 docker build -t tag_name
 ```
+- shell into a running docker container
+```
+docker exec -it container_name bash
+```
 ### Containers
 - kill all running docker containers:
 ```
