@@ -42,10 +42,16 @@ docker rmi image_name
 ```
 docker rmi $(docker images -q -f dangling=true)
 ```
-A `latest` image can be updated to even newer image, the older `latest` will not be tagged `latest` anymore, in fact it will have no tags anymore. This command clean all the dangling images.
+A `latest` image can be updated to even newer image, the older `latest` will not be tagged `latest` anymore, in fact it will have no tags anymore. This command clean all those untagged (a.k.a. dangling) images.
 
+(option -f is filter: here filter according to `dangling=true`)
 
 - delete all images
 ```
 docker rmi $(docker images -q)
+```
+### Volumes
+- remove all dangling volumes (or a volume not attached to any container)
+```
+docker volume rm $(docker volume ls -f dangling=true -q)
 ```
