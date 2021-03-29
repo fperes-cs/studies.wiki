@@ -20,6 +20,11 @@ docker run --network host -d -v ~/dockerdata/mysql:/var/lib/mysql -e MYSQL_ALLOW
 ```
 
 ## Commands:
+### Misc
+- console output of a docker container:
+```
+docker logs container_name_or_hash
+```
 ### Containers
 - kill all running docker containers:
 ```
