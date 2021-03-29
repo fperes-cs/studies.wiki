@@ -55,3 +55,5 @@ docker rmi $(docker images -q)
 ```
 docker volume rm $(docker volume ls -f dangling=true -q)
 ```
+
+cf [this repository for docker cheat sheet for spring developers](https://springframework.guru/docker-cheat-sheet-for-spring-devlopers/)
