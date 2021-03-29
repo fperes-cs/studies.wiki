@@ -74,3 +74,28 @@ docker volume rm $(docker volume ls -f dangling=true -q)
 ```
 
 cf [this repository for docker cheat sheet for spring developers](https://springframework.guru/docker-cheat-sheet-for-spring-devlopers/)
+
+## Tricks
+- keep container alive when no process is running (for a fresh / clean centos image for example)
+```
+docker run -d centos tail -f /dev/null
+```
+without the `taif -f /dev/null`, the container would stop as soon as it started since no process is running. Here the container will never stop and can be used for developing purposes.
+
+## Build
+edit a Dockerfile:
+```
+FROM centos
+
+RUN yum install -y java
+
+VOLUME /tmp
+ADD /spring5webapp-0.0.1-SNAPSHOT.jar myapp.jar
+RUN sh -c 'touch /myapp.jar'
+ENTRYPOINT ["java", "-Djava.security.egd=file:/dev/./urandom","-jar","/myapp.jar"]
+```
+then build the image by running the following command in the directory where the `Dockerfile` is located
+```
+docker build --build-arg http_proxy=<proxy:port> -t image-name .
+````
+(**beware** of the trailing dot)
