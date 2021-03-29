@@ -27,6 +27,8 @@ docker run --network host -d -v ~/dockerdata/mysql:/var/lib/mysql -e MYSQL_ALLOW
 ```
 docker logs container_name_or_hash
 ```
+use -f option to keep the log open and up to date when the container is running.
+
 - build image from the directory of the Dockerfile
 ```
 docker build -t tag_name
