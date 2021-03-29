@@ -18,3 +18,31 @@ Example:
 ```
 docker run --network host -d -v ~/dockerdata/mysql:/var/lib/mysql -e MYSQL_ALLOW_EMPTY_PASSWORD=yes mysql
 ```
+
+## Commands:
+### Containers
+- kill all running docker containers:
+```
+docker kill $(docker ps -q)
+```
+(-q is quiet: display only hashes)
+
+
+- delete all stopped docker containers
+```
+docker rm $(docker ps -a -q)
+```
+
+### Images
+- remove an image
+```
+docker rmi image_name
+```
+- delete untagged images
+```
+docker rmi $(docker images -q -f dangling=true)
+```
+- delete all images
+```
+docker rmi $(docker images -q)
+```
