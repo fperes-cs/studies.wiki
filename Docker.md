@@ -18,12 +18,18 @@ Example:
 ```
 docker run --network host -d -v ~/dockerdata/mysql:/var/lib/mysql -e MYSQL_ALLOW_EMPTY_PASSWORD=yes mysql
 ```
+- -d: run in background
+- -e: environment variables
 
 ## Commands:
 ### Misc
 - console output of a docker container:
 ```
 docker logs container_name_or_hash
+```
+- build image from the directory of the Dockerfile
+```
+docker build -t tag_name
 ```
 ### Containers
 - kill all running docker containers:
